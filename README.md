@@ -58,3 +58,11 @@ O ponto importante: a variação da ação é medida **a partir da abertura do d
 - O inverso vale para **gap de baixa**: a ação retira pontos do índice já na abertura; se depois se recupera até a abertura, ela devolve os pontos e aparece como contribuidora na recuperação.
 
 Em outras palavras: o painel mede **fluxo intradiário a partir da abertura**, que é o que importa para quem opera o WIN no dia. Um papel pode estar positivo no dia (vs fechamento anterior) e ainda assim estar degradando pontos desde a abertura — e é essa degradação que o monitor mostra, porque é ela que pressiona o futuro durante o pregão.
+
+## Licença — código aberto (MIT)
+
+Este projeto é **código aberto**, licenciado sob a licença **MIT**: você pode usar, copiar, modificar, mesclar, publicar, distribuir e até vender cópias, desde que mantenha o aviso de copyright e o texto da licença. O software é fornecido "como está", sem garantia de qualquer tipo.
+
+A escolha é deliberada. Ferramenta de leitura de mercado e gestão de risco rende mais aberta do que fechada: quem opera day trade ganha ao enxergar o fluxo com clareza, gerenciar o risco com disciplina e adaptar o monitor à própria leitura — e o código melhora quando outras pessoas testam, questionam os limiares e propõem ajustes. Se você melhorar algo, considere compartilhar de volta.
+
+Isso não muda o aviso acima: código livre não é recomendação de investimento, e o risco de operar continua sendo de quem opera.
