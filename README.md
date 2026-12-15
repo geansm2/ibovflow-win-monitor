@@ -3,6 +3,7 @@
 Monitor de direcionamento para o mini índice (WIN/WINFUT) no MetaTrader 5. Ele funde o fluxo interno do Ibovespa (contribuidores, breadth, setores, preço justo cash-and-carry) com o regime de mercado (tendência, VWAP, OBV, dominante multi-timeframe) e entrega uma linha de **DECISAO** legível: priorizar compras, priorizar vendas, não perseguir, range ou **CONFLITO** quando regime e fluxo discordam.
 
 > É um monitor de direcionamento, **não um setup de entrada**. Ele responde "para que lado o mercado está inclinado e com que qualidade", não "compre agora".
+<img width="705" height="556" alt="image" src="https://github.com/user-attachments/assets/5486ac93-a5cc-4bbb-82bf-4a88f79c85ee" />
 
 ## O que o painel mostra
 
