@@ -39,3 +39,22 @@ v1.26 — compilada e validada em pregão real (dez/2026), com linha EXTERNO e g
 ## Aviso
 
 Ferramenta educacional e de estudo de mercado. Não é recomendação de investimento. Day trade envolve risco de perda do capital.
+
+## Pesos das ações e calibração (ibov_weights.csv)
+
+O arquivo `ibov_weights.csv` traz o peso percentual de cada ação na carteira teórica do Ibovespa (ex.: `VALE3,11.5` significa 11,5% do índice). Esses pesos são definidos e recalculados pela B3 a cada quadrimestre (rebalanceamento da carteira teórica) e divulgados no site da B3; entre rebalanceamentos, o peso efetivo de cada papel flutua com o preço. Por isso o CSV precisa ser atualizado quando a B3 divulga a nova composição — peso desatualizado distorce contribuidores, breadth ponderado e o IBOV sintético. São 76 papéis no arquivo atual.
+
+Na instalação, copie `ibov_weights.csv` para a pasta `MQL5/Files/` (é de lá que o indicador lê, conforme o input `InpWeightsFile`). Se o arquivo não existir, o indicador usa pesos embutidos de fallback (`InpFallbackEmbedded`), que servem para rodar, mas envelhecem.
+
+## Como a contribuição em pontos é calculada (e o efeito do gap de abertura)
+
+A contribuição de cada ação é aproximada por:
+
+`pontos ≈ (peso% / 100) × variação% da ação × (nível do índice / 100)`
+
+O ponto importante: a variação da ação é medida **a partir da abertura do dia**, não do fechamento anterior. Isso reproduz como o índice "nasce" no pregão:
+
+- Se a ação **abre em gap de alta** e depois cai até fechar o dia com variação zero em relação à abertura, o range do dia é zero — mas ela **adicionou pontos na abertura** do IBOV e foi devolvendo esses pontos ao longo do dia. No painel, ela aparece como dragger durante a queda, mesmo "fechando no zero a zero" do dia.
+- O inverso vale para **gap de baixa**: a ação retira pontos do índice já na abertura; se depois se recupera até a abertura, ela devolve os pontos e aparece como contribuidora na recuperação.
+
+Em outras palavras: o painel mede **fluxo intradiário a partir da abertura**, que é o que importa para quem opera o WIN no dia. Um papel pode estar positivo no dia (vs fechamento anterior) e ainda assim estar degradando pontos desde a abertura — e é essa degradação que o monitor mostra, porque é ela que pressiona o futuro durante o pregão.
