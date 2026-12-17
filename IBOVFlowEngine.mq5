@@ -74,6 +74,7 @@ input double   InpRentalRatePct       = 0.6;       // H3 aluguel carteira (% a.a
 input string   InpDISymbol            = "DI1F27";  // Símbolo do DI para a curva
 input bool     InpUseCashCarry        = true;      // formula cash_dde.xlsm
 input bool     InpLogSnapshots        = false;
+input bool     InpAlertRegime         = false;     // alerta sonoro na mudanca de regime
 input string   InpLogFile             = "ibov_flow_log.csv";
 
 //--- runtime
@@ -203,7 +204,7 @@ void CalcExtras(const string sym,string regime,double score,double atr,string &f
  if(regime!=g_regime_ant&&g_regime_ant!=""){
    string vies=regime=="UP"?"vies comprador: filtrar vendas":regime=="DOWN"?"vies vendedor: filtrar compras":
                regime=="EXHAUST"?"exaustao: nao perseguir, aguardar reversao":"range: operar extremos/VWAP";
-   Alert("REGIME ",regime," score ",DoubleToString(score,0)," | ",vies," | fase ",fase);
+   if(InpAlertRegime) Alert("REGIME ",regime," score ",DoubleToString(score,0)," | ",vies," | fase ",fase);
    Print("REGIME ",regime," | ",vies);
  }
  g_regime_ant=regime;
